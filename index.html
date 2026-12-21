@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2b1d14">
+  <title>Una propuesta especial para Carla 🎄</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================
+       VARIABLES Y ESTILOS MEDIEVALES ELEGANTES
+    ========================================= */
+    :root {
+      --ink: #2c1d14;
+      --muted: #5c4634;
+      --red: #7a1c24;
+      --red-dark: #521117;
+      --green: #223f2c;
+      --green-soft: rgba(34, 63, 44, 0.08);
+      --gold: #b88b2e;
+      --gold-bright: #d8b25a;
+      --gold-light: #f3e4be;
+      --cream: #fcf5e6;
+      --parchment-mid: #f6e9ce;
+      --parchment-dark: #e6d1a8;
+      --border: rgba(138, 97, 40, 0.38);
+      --shadow: 0 28px 80px rgba(10, 6, 3, 0.62);
+      --radius-lg: 22px;
+      --radius-md: 15px;
+      --radius-sm: 11px;
+      --font-script: "Great Vibes", "Apple Chancery", "Snell Roundhand", "Brush Script MT", cursive;
+      --font-display: "Cinzel", Georgia, "Palatino Linotype", serif;
+      --font-body: "Cormorant Garamond", Georgia, "Palatino Linotype", "Book Antiqua", serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      padding: 24px 14px;
+      color: var(--ink);
+      font-family: var(--font-body);
+      background:
+        radial-gradient(circle at 18% 16%, rgba(216, 178, 90, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 82% 84%, rgba(122, 28, 36, 0.26) 0%, transparent 45%),
+        radial-gradient(circle at 50% 45%, #3c281b 0%, #19100a 100%);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* =========================================
+       DECORACIÓN ANIMADA DE FONDO (COPOS / DESTELLOS DORADOS)
+    ========================================= */
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -40px;
+      color: rgba(246, 224, 166, 0.85);
+      text-shadow: 0 0 10px rgba(216, 178, 90, 0.65);
+      animation: fall linear infinite;
+      user-select: none;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-40px) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.88;
+      }
+      88% {
+        opacity: 0.72;
+      }
+      100% {
+        transform: translateY(108vh) translateX(28px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .floating-icon {
+      position: fixed;
+      font-size: clamp(20px, 3vw, 28px);
+      opacity: 0.34;
+      animation: gentleFloat 6s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .f1 { top: 8%; left: 7%; }
+    .f2 { top: 16%; right: 8%; animation-delay: 1.1s; }
+    .f3 { bottom: 11%; left: 10%; animation-delay: 2.2s; }
+    .f4 { bottom: 15%; right: 8%; animation-delay: 0.7s; }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(8deg); }
+    }
+
+    /* =========================================
+       CONTENEDOR / PERGAMINO REAL PRINCIPAL
+    ========================================= */
+    .card {
+      width: min(100%, 560px);
+      position: relative;
+      z-index: 1;
+      padding: clamp(32px, 6vw, 48px) clamp(22px, 5.5vw, 42px);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 252, 240, 0.9) 0%, transparent 50%),
+        radial-gradient(circle at 88% 92%, rgba(212, 182, 128, 0.45) 0%, transparent 52%),
+        linear-gradient(158deg, var(--cream) 0%, var(--parchment-mid) 58%, var(--parchment-dark) 100%);
+      box-shadow:
+        var(--shadow),
+        inset 0 0 0 7px rgba(184, 139, 46, 0.14),
+        inset 0 0 0 8px rgba(138, 97, 40, 0.25),
+        inset 0 0 34px rgba(112, 74, 28, 0.2);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* Flor de lis en las cuatro esquinas */
+    .card::before,
+    .card::after {
+      content: "⚜";
+      position: absolute;
+      font-size: 20px;
+      color: var(--gold);
+      opacity: 0.72;
+      pointer-events: none;
+    }
+    .card::before { top: 12px; left: 16px; }
+    .card::after { top: 12px; right: 16px; }
+
+    .screen {
+      display: none;
+      animation: fadeSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* =========================================
+       TEXTOS, CALIGRAFÍA Y ENCABEZADOS
+    ========================================= */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(122, 28, 36, 0.08);
+      border: 1px solid rgba(122, 28, 36, 0.32);
+      color: var(--red);
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .hero-emoji {
+      width: 72px;
+      height: 72px;
+      margin: 18px auto 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #a62b35 0%, var(--red) 58%, var(--red-dark) 100%);
+      border: 2px solid rgba(242, 214, 145, 0.55);
+      box-shadow:
+        0 8px 20px rgba(82, 17, 23, 0.4),
+        inset 0 2px 6px rgba(255, 224, 200, 0.25),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.35);
+      display: grid;
+      place-items: center;
+      font-size: 34px;
+      animation: subtlePop 3s ease-in-out infinite;
+    }
+
+    @keyframes subtlePop {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    /* Título principal en letra carta elegante */
+    h1 {
+      font-family: var(--font-script);
+      font-size: clamp(38px, 9.2vw, 52px);
+      font-weight: 400;
+      line-height: 1.12;
+      margin: 10px 0 14px;
+      color: var(--red-dark);
+      text-shadow: 0 1px 0 rgba(255, 250, 238, 0.7);
+    }
+
+    h2 {
+      font-family: var(--font-script);
+      font-size: clamp(30px, 7.6vw, 42px);
+      font-weight: 400;
+      line-height: 1.16;
+      margin: 8px 0 12px;
+      color: var(--red-dark);
+    }
+
+    .intro {
+      color: var(--muted);
+      font-size: clamp(18px, 4.3vw, 19.5px);
+      font-weight: 600;
+      line-height: 1.55;
+      margin: 0 auto 22px;
+      max-width: 440px;
+    }
+
+    .quote-phrase {
+      margin: 22px 0 0;
+      color: #6b523b;
+      font-size: 16px;
+      font-style: italic;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    /* Indicador de paso */
+    .step-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--ink);
+      margin: 24px 0 13px;
+    }
+
+    .step-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--red);
+      border: 1.5px solid var(--gold-bright);
+      color: #fff8e6;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 3px 8px rgba(82, 17, 23, 0.25);
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(184, 139, 46, 0.6), transparent);
+      margin: 22px 0 4px;
+      position: relative;
+    }
+
+    .divider::after {
+      content: "✦";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--parchment-mid);
+      padding: 0 8px;
+      color: var(--gold);
+      font-size: 11px;
+    }
+
+    /* =========================================
+       BOTONES PRINCIPALES Y SECUNDARIOS
+    ========================================= */
+    .actions {
+      display: grid;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 12px;
+      padding: 15px 22px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease, background 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      color: #fff8e8;
+      background: linear-gradient(135deg, var(--red) 0%, #9b2630 55%, var(--red-dark) 100%);
+      border: 1.5px solid var(--gold-bright);
+      box-shadow: 0 10px 24px rgba(82, 17, 23, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 14px 28px rgba(82, 17, 23, 0.38);
+    }
+
+    .btn-whatsapp {
+      color: #fff9ec;
+      background: linear-gradient(135deg, #1d4a32 0%, #2b6947 100%);
+      border: 1.5px solid var(--gold-bright);
+      box-shadow: 0 10px 24px rgba(29, 74, 50, 0.32);
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 250, 238, 0.85);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #fffdf5;
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      padding: 12px 16px;
+      border: 1px dashed rgba(138, 97, 40, 0.38);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(184, 139, 46, 0.12);
+      color: var(--red-dark);
+    }
+
+    /* =========================================
+       CONSOLA DE ERROR 404 (ESTILO GRIMORIO OSCURO)
+    ========================================= */
+    .error-box {
+      display: none;
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: #1f1612;
+      color: #f4e5c1;
+      border: 1.5px solid var(--gold);
+      text-align: left;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.6px;
+      line-height: 1.55;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.32);
+    }
+
+    .error-box.show {
+      display: block;
+      animation: shake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    .error-header {
+      color: #ff9c9c;
+      font-weight: 700;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed rgba(216, 178, 90, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .error-code-badge {
+      font-size: 10.5px;
+      background: rgba(255, 107, 107, 0.15);
+      color: #ffb8b8;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 107, 107, 0.35);
+    }
+
+    .error-code-line {
+      color: #f3ce7f;
+      display: block;
+      margin-top: 6px;
+    }
+
+    .error-fix-btn {
+      margin-top: 12px;
+      width: 100%;
+      border: 1px solid rgba(216, 178, 90, 0.55);
+      background: rgba(34, 63, 44, 0.45);
+      color: #e9f7ed;
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .error-fix-btn:hover {
+      background: rgba(43, 105, 71, 0.65);
+      transform: translateY(-1px);
+    }
+
+    @keyframes shake {
+      10%, 90% { transform: translateX(-2px); }
+      20%, 80% { transform: translateX(4px); }
+      30%, 50%, 70% { transform: translateX(-5px); }
+      40%, 60% { transform: translateX(5px); }
+    }
+
+    /* =========================================
+       SELECCIÓN DE ACTIVIDAD
+    ========================================= */
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+    }
+
+    .choice-card {
+      border: 1.5px solid var(--border);
+      background: rgba(255, 252, 243, 0.86);
+      border-radius: var(--radius-md);
+      padding: 16px 10px;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .choice-card .icon {
+      font-size: 27px;
+      line-height: 1;
+    }
+
+    .choice-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      background: #fffdf6;
+    }
+
+    .choice-card.selected {
+      border-color: var(--red);
+      background: linear-gradient(145deg, #fff5e9 0%, #f8e2dc 100%);
+      color: var(--red-dark);
+      box-shadow: 0 8px 18px rgba(122, 28, 36, 0.16);
+      transform: translateY(-2px);
+    }
+
+    /* =========================================
+       CALENDARIO MEDIEVAL (MES ACTUAL Y SIGUIENTE)
+    ========================================= */
+    .calendar-box {
+      border: 1.5px solid var(--gold);
+      border-radius: var(--radius-md);
+      background: rgba(255, 252, 243, 0.9);
+      padding: 14px 12px 16px;
+      box-shadow: inset 0 0 18px rgba(184, 139, 46, 0.12);
+    }
+
+    .calendar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .calendar-month-title {
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--red-dark);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .calendar-nav-btn {
+      border: 1px solid var(--border);
+      background: var(--parchment-mid);
+      color: var(--ink);
+      border-radius: 9px;
+      width: 34px;
+      height: 34px;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.18s ease;
+    }
+
+    .calendar-nav-btn:hover:not(:disabled) {
+      background: var(--gold-light);
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .calendar-nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .calendar-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+
+    .calendar-weekday {
+      font-family: var(--font-display);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 0;
+    }
+
+    .calendar-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+
+    .cal-day-empty {
+      height: 38px;
+    }
+
+    .cal-day-btn {
+      height: 38px;
+      border: 1px solid rgba(138, 97, 40, 0.28);
+      background: #fffdf7;
+      color: var(--ink);
+      border-radius: 9px;
+      font-family: var(--font-body);
+      font-size: 16.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      position: relative;
+    }
+
+    .cal-day-btn:hover:not(:disabled) {
+      border-color: var(--gold);
+      background: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    .cal-day-btn.is-today {
+      border-color: var(--red);
+      box-shadow: inset 0 0 0 1px rgba(122, 28, 36, 0.35);
+    }
+
+    .cal-day-btn.selected {
+      border-color: var(--gold-bright);
+      background: linear-gradient(135deg, var(--green) 0%, #1a3122 100%);
+      color: #fff6e0;
+      box-shadow: 0 5px 12px rgba(34, 63, 44, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .cal-day-btn:disabled {
+      opacity: 0.32;
+      cursor: not-allowed;
+      background: rgba(230, 209, 168, 0.35);
+    }
+
+    .calendar-caption {
+      margin-top: 10px;
+      font-size: 14.5px;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    /* =========================================
+       SELECCIÓN DE HORA
+    ========================================= */
+    .times-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+
+    .pill-btn {
+      border: 1.5px solid var(--border);
+      background: rgba(255, 252, 243, 0.86);
+      border-radius: var(--radius-sm);
+      padding: 11px 10px;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--gold);
+      background: var(--gold-light);
+    }
+
+    .pill-btn.selected {
+      border-color: var(--gold-bright);
+      background: linear-gradient(135deg, var(--green) 0%, #1a3122 100%);
+      color: #fff6e0;
+      box-shadow: 0 6px 14px rgba(34, 63, 44, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .custom-time-wrapper {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--green-soft);
+      border: 1px dashed rgba(34, 63, 44, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      text-align: left;
+    }
+
+    .custom-time-wrapper label {
+      font-size: 15.5px;
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .custom-time-input {
+      border: 1.5px solid rgba(184, 139, 46, 0.55);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      background: #fffdf7;
+      cursor: pointer;
+    }
+
+    .custom-time-input:focus {
+      outline: none;
+      border-color: var(--red);
+    }
+
+    .validation-msg {
+      display: none;
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: rgba(122, 28, 36, 0.12);
+      border: 1px solid rgba(122, 28, 36, 0.38);
+      color: var(--red-dark);
+      font-size: 15.5px;
+      font-weight: 700;
+    }
+
+    .validation-msg.show {
+      display: block;
+      animation: fadeSlideIn 0.25s ease;
+    }
+
+    /* =========================================
+       TARJETA DE RESUMEN
+    ========================================= */
+    .summary-card {
+      margin: 20px 0 6px;
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 252, 243, 0.9);
+      border: 1.5px solid var(--gold);
+      text-align: left;
+      display: grid;
+      gap: 14px;
+      box-shadow: inset 0 0 18px rgba(184, 139, 46, 0.12);
+    }
+
+    .summary-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 16px;
+      line-height: 1.35;
+    }
+
+    .summary-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--parchment-mid);
+      border: 1px solid var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+
+    .summary-label {
+      font-family: var(--font-display);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      font-weight: 700;
+      display: block;
+    }
+
+    .summary-value {
+      font-family: var(--font-script);
+      font-size: 27px;
+      font-weight: 400;
+      color: var(--red-dark);
+      line-height: 1.1;
+    }
+
+    .ready-question {
+      margin: 18px 0 0;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .hint-wa {
+      margin: 10px 0 0;
+      font-size: 14.5px;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    .fallback-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 250, 236, 0.92);
+      border: 1px solid var(--gold);
+      text-align: left;
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .fallback-box.show {
+      display: block;
+      animation: fadeSlideIn 0.25s ease;
+    }
+
+    .fallback-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-mini {
+      border: 1px solid rgba(138, 97, 40, 0.35);
+      background: #fffdf7;
+      color: var(--green);
+      border-radius: 9px;
+      padding: 9px 10px;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+    }
+
+    .fallback-link {
+      display: inline-block;
+      margin-top: 8px;
+      color: var(--red-dark);
+      font-weight: 700;
+      word-break: break-all;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 400px) {
+      body { padding: 14px 10px; }
+      .card { padding: 26px 16px; border-radius: 18px; }
+      .times-grid { grid-template-columns: repeat(2, 1fr); }
+      .choices-grid { gap: 9px; }
+      .choice-card { padding: 13px 8px; font-size: 15.5px; }
+      .pill-btn { font-size: 15.5px; }
+      .cal-day-btn, .cal-day-empty { height: 34px; font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Capa de nieve/destellos dorados animados -->
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+
+  <!-- Iconos flotantes decorativos -->
+  <div class="floating-icon f1" aria-hidden="true">⚜</div>
+  <div class="floating-icon f2" aria-hidden="true">✦</div>
+  <div class="floating-icon f3" aria-hidden="true">🕯️</div>
+  <div class="floating-icon f4" aria-hidden="true">✨</div>
+
+  <main class="card">
+
+    <!-- =====================================
+         PANTALLA 1: INVITACIÓN PRINCIPAL
+    ====================================== -->
+    <section class="screen active" id="screenWelcome" aria-label="Invitación principal">
+      <div class="eyebrow">Una propuesta especial de Navidad 🎄</div>
+      <div class="hero-emoji" aria-hidden="true">🎅🏻</div>
+      <h1>Carla, ¿te gustaría salir un día?</h1>
+      <p class="intro">
+        Esta Navidad podríamos aprovechar para compartir un momento agradable.
+        No tiene que ser nada complicado, simplemente salir, conversar y pasarla bien. 😊
+      </p>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="acceptBtn">
+          ¡Me parece buena idea! 😊
+        </button>
+        <button type="button" class="btn btn-ghost" id="laterBtn">
+          Lo vemos con calma
+        </button>
+      </div>
+
+      <!-- Consola de error humorístico para informática (oculta por defecto) -->
+      <div class="error-box" id="errorBox" role="alert" aria-live="polite">
+        <div class="error-header">
+          <span id="errorTitle">⚠️ HTTP 404 :: NOT FOUND</span>
+          <span class="error-code-badge" id="errorAttempt">intento 1</span>
+        </div>
+        <div id="errorBody"></div>
+        <button type="button" class="error-fix-btn" id="errorFixBtn">
+          &gt; Ejecutar solución: aceptar_salida() 🎄
+        </button>
+      </div>
+
+      <p class="quote-phrase">
+        «Que esta Navidad tenga al menos un plan bonito por estrenar. 🎁»
+      </p>
+    </section>
+
+    <!-- =====================================
+         PANTALLA 2: ORGANIZAR EL PLAN
+    ====================================== -->
+    <section class="screen" id="screenPlanner" aria-label="Organizar el plan">
+      <div class="eyebrow">¡Plan en camino! ✨</div>
+      <h2>¡Eso suena genial! 🎄<br>Ahora organicemos nuestro plan</h2>
+
+      <!-- Paso 1: Actividad -->
+      <div class="step-label">
+        <span class="step-badge">1</span>
+        <span>¿Qué te gustaría hacer?</span>
+      </div>
+      <div class="choices-grid" id="activityChoices" role="group" aria-label="Opciones de actividad">
+        <button type="button" class="choice-card" data-activity="Ir por un helado" data-short="Un helado" data-emoji="🍦">
+          <span class="icon">🍦</span>
+          <span>Ir por un helado</span>
+        </button>
+        <button type="button" class="choice-card" data-activity="Tomar un cafecito" data-short="Un cafecito" data-emoji="☕">
+          <span class="icon">☕</span>
+          <span>Tomar un cafecito</span>
+        </button>
+        <button type="button" class="choice-card" data-activity="Comer algo rico" data-short="Comer algo rico" data-emoji="🍰">
+          <span class="icon">🍰</span>
+          <span>Comer algo rico</span>
+        </button>
+        <button type="button" class="choice-card" data-activity="Lo decidimos en persona" data-short="Lo decidimos en persona" data-emoji="🎄">
+          <span class="icon">🎄</span>
+          <span>Lo decidimos en persona</span>
+        </button>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Paso 2: Día del calendario (mes actual o siguiente) -->
+      <div class="step-label">
+        <span class="step-badge">2</span>
+        <span>Elige un día del calendario</span>
+      </div>
+      <div class="calendar-box" id="calendarBox" role="group" aria-label="Calendario de este mes o el siguiente">
+        <div class="calendar-header">
+          <button type="button" class="calendar-nav-btn" id="prevMonthBtn" aria-label="Mes anterior">‹</button>
+          <span class="calendar-month-title" id="calendarMonthTitle">Mes</span>
+          <button type="button" class="calendar-nav-btn" id="nextMonthBtn" aria-label="Mes siguiente">›</button>
+        </div>
+        <div class="calendar-weekdays" aria-hidden="true">
+          <span class="calendar-weekday">Lun</span>
+          <span class="calendar-weekday">Mar</span>
+          <span class="calendar-weekday">Mié</span>
+          <span class="calendar-weekday">Jue</span>
+          <span class="calendar-weekday">Vie</span>
+          <span class="calendar-weekday">Sáb</span>
+          <span class="calendar-weekday">Dom</span>
+        </div>
+        <div class="calendar-days" id="calendarDays"></div>
+        <div class="calendar-caption" id="calendarCaption">Puedes elegir entre este mes o el siguiente.</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Paso 3: Hora -->
+      <div class="step-label">
+        <span class="step-badge">3</span>
+        <span>¿A qué hora te gustaría?</span>
+      </div>
+      <div class="times-grid" id="timeChoices" role="group" aria-label="Opciones de horario">
+        <button type="button" class="pill-btn" data-time="4:30 p. m.">4:30 p. m.</button>
+        <button type="button" class="pill-btn" data-time="5:00 p. m.">5:00 p. m.</button>
+        <button type="button" class="pill-btn" data-time="5:30 p. m.">5:30 p. m.</button>
+        <button type="button" class="pill-btn" data-time="6:00 p. m.">6:00 p. m.</button>
+        <button type="button" class="pill-btn" data-time="6:30 p. m.">6:30 p. m.</button>
+        <button type="button" class="pill-btn" data-time="7:00 p. m.">7:00 p. m.</button>
+        <button type="button" class="pill-btn" data-time="7:30 p. m.">7:30 p. m.</button>
+        <button type="button" class="pill-btn" data-time="8:00 p. m.">8:00 p. m.</button>
+        <button type="button" class="pill-btn" data-time="8:30 p. m.">8:30 p. m.</button>
+      </div>
+
+      <!-- Opción para elegir otro horario dentro del rango (desde las 4:30 p. m.) -->
+      <div class="custom-time-wrapper">
+        <label for="customTimeInput">Otro horario (desde las 4:30 p. m.):</label>
+        <input type="time" id="customTimeInput" class="custom-time-input" min="16:30" max="23:30" aria-label="Seleccionar otro horario">
+      </div>
+
+      <div class="validation-msg" id="validationMsg" role="alert"></div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="toSummaryBtn">
+          Ver resumen de nuestro plan ✨
+        </button>
+        <button type="button" class="btn btn-ghost" id="backToWelcomeBtn">
+          ← Volver al inicio
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================
+         PANTALLA 3: RESUMEN Y CONFIRMACIÓN
+    ====================================== -->
+    <section class="screen" id="screenSummary" aria-label="Resumen de la invitación">
+      <div class="eyebrow">Casi listo 🎁</div>
+      <h2>¡Nuestro plan va tomando forma! 🎄</h2>
+
+      <div class="summary-card">
+        <div class="summary-row">
+          <div class="summary-icon" id="summaryEmoji">🍦</div>
+          <div>
+            <span class="summary-label">Plan</span>
+            <span class="summary-value" id="summaryActivity">—</span>
+          </div>
+        </div>
+        <div class="summary-row">
+          <div class="summary-icon">📅</div>
+          <div>
+            <span class="summary-label">Fecha</span>
+            <span class="summary-value" id="summaryDate">—</span>
+          </div>
+        </div>
+        <div class="summary-row">
+          <div class="summary-icon">🕕</div>
+          <div>
+            <span class="summary-label">Hora</span>
+            <span class="summary-value" id="summaryTime">—</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="ready-question">¿Todo listo?</p>
+
+      <div class="actions">
+        <a class="btn btn-whatsapp" id="sendWhatsappLink" href="#" rel="noopener noreferrer">
+          Sí, enviar mi respuesta 💬
+        </a>
+        <button type="button" class="btn btn-secondary" id="editChoiceBtn">
+          Cambiar mi elección
+        </button>
+      </div>
+
+      <div class="fallback-box" id="waFallbackBox" aria-live="polite">
+        <div><strong>Si WhatsApp/Instagram bloquea el enlace aquí:</strong> copia el mensaje o abre el enlace en Chrome/Safari.</div>
+        <div class="fallback-actions">
+          <button type="button" class="btn-mini" id="copyMsgBtn">📋 Copiar mensaje</button>
+          <button type="button" class="btn-mini" id="copyLinkBtn">🔗 Copiar enlace</button>
+        </div>
+        <a class="fallback-link" id="waDirectFallbackLink" href="#" target="_blank" rel="noopener noreferrer">Abrir enlace directo de WhatsApp</a>
+      </div>
+
+      <p class="hint-wa">Se abrirá WhatsApp con tu mensaje listo para que solo pulses enviar.</p>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================
+    // CONFIGURACIÓN Y ESTADO
+    // =========================================
+    const WHATSAPP_NUMBER = "59176723938";
+
+    const state = {
+      activity: "",
+      activityShort: "",
+      activityEmoji: "",
+      dateIso: "",
+      dateLabel: "",
+      time: ""
+    };
+
+    // Referencias a pantallas
+    const screenWelcome = document.getElementById("screenWelcome");
+    const screenPlanner = document.getElementById("screenPlanner");
+    const screenSummary = document.getElementById("screenSummary");
+
+    // Referencias a elementos interactivos
+    const errorBox = document.getElementById("errorBox");
+    const validationMsg = document.getElementById("validationMsg");
+    const customTimeInput = document.getElementById("customTimeInput");
+
+    const activityButtons = document.querySelectorAll("#activityChoices .choice-card");
+    const timeButtons = document.querySelectorAll("#timeChoices .pill-btn");
+
+    // Referencias del calendario (solo mes actual [0] y siguiente [1])
+    const prevMonthBtn = document.getElementById("prevMonthBtn");
+    const nextMonthBtn = document.getElementById("nextMonthBtn");
+    const calendarMonthTitle = document.getElementById("calendarMonthTitle");
+    const calendarDays = document.getElementById("calendarDays");
+    const calendarCaption = document.getElementById("calendarCaption");
+
+    const MONTH_NAMES = [
+      "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+      "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
+    ];
+    const WEEKDAY_NAMES = [
+      "Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"
+    ];
+
+    const today = new Date();
+    const todayKey = toIsoKey(today.getFullYear(), today.getMonth(), today.getDate());
+    const allowedMonths = [
+      { year: today.getFullYear(), month: today.getMonth() },
+      {
+        year: today.getMonth() === 11 ? today.getFullYear() + 1 : today.getFullYear(),
+        month: (today.getMonth() + 1) % 12
+      }
+    ];
+    let currentMonthIndex = 0;
+
+    function toIsoKey(year, month, day) {
+      const m = String(month + 1).padStart(2, "0");
+      const d = String(day).padStart(2, "0");
+      return `${year}-${m}-${d}`;
+    }
+
+    function formatDateReadable(year, month, day) {
+      const dt = new Date(year, month, day);
+      const weekday = WEEKDAY_NAMES[dt.getDay()];
+      return `${weekday} ${day} de ${MONTH_NAMES[month]}`;
+    }
+
+    function renderCalendar() {
+      const { year, month } = allowedMonths[currentMonthIndex];
+      calendarMonthTitle.textContent = `${MONTH_NAMES[month]} ${year}`;
+      prevMonthBtn.disabled = currentMonthIndex === 0;
+      nextMonthBtn.disabled = currentMonthIndex === allowedMonths.length - 1;
+
+      calendarDays.innerHTML = "";
+
+      const firstDay = new Date(year, month, 1);
+      const startOffset = (firstDay.getDay() + 6) % 7; // Lunes = 0
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      for (let i = 0; i < startOffset; i++) {
+        const empty = document.createElement("div");
+        empty.className = "cal-day-empty";
+        empty.setAttribute("aria-hidden", "true");
+        calendarDays.appendChild(empty);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const isoKey = toIsoKey(year, month, day);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cal-day-btn";
+        btn.textContent = String(day);
+        btn.dataset.iso = isoKey;
+
+        if (isoKey === todayKey) {
+          btn.classList.add("is-today");
+          btn.title = "Hoy";
+        }
+
+        if (isoKey < todayKey) {
+          btn.disabled = true;
+        }
+
+        if (state.dateIso === isoKey) {
+          btn.classList.add("selected");
+        }
+
+        btn.addEventListener("click", () => {
+          calendarDays.querySelectorAll(".cal-day-btn").forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          state.dateIso = isoKey;
+          state.dateLabel = formatDateReadable(year, month, day);
+          calendarCaption.textContent = `Elegido: ${state.dateLabel}`;
+          hideValidation();
+        });
+
+        calendarDays.appendChild(btn);
+      }
+
+      if (state.dateLabel) {
+        calendarCaption.textContent = `Elegido: ${state.dateLabel}`;
+      } else {
+        calendarCaption.textContent =
+          currentMonthIndex === 0
+            ? "Mes actual — puedes pasar al siguiente con ›"
+            : "Mes siguiente — puedes volver con ‹";
+      }
+    }
+
+    prevMonthBtn.addEventListener("click", () => {
+      if (currentMonthIndex > 0) {
+        currentMonthIndex--;
+        renderCalendar();
+      }
+    });
+
+    nextMonthBtn.addEventListener("click", () => {
+      if (currentMonthIndex < allowedMonths.length - 1) {
+        currentMonthIndex++;
+        renderCalendar();
+      }
+    });
+
+    // =========================================
+    // EFECTO DE DESTELLOS DORADOS ANIMADOS
+    // =========================================
+    function createSnowflakes() {
+      const container = document.getElementById("snowLayer");
+      const symbols = ["✦", "✧", "⚜", "•"];
+      const count = 20;
+
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement("span");
+        flake.className = "snowflake";
+        flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+        const size = Math.random() * 12 + 10;
+        const left = Math.random() * 100;
+        const duration = Math.random() * 7 + 8;
+        const delay = Math.random() * -12;
+
+        flake.style.fontSize = `${size}px`;
+        flake.style.left = `${left}%`;
+        flake.style.animationDuration = `${duration}s`;
+        flake.style.animationDelay = `${delay}s`;
+
+        container.appendChild(flake);
+      }
+    }
+
+    // =========================================
+    // NAVEGACIÓN ENTRE PANTALLAS
+    // =========================================
+    function showScreen(targetScreen) {
+      [screenWelcome, screenPlanner, screenSummary].forEach(screen => {
+        screen.classList.remove("active");
+      });
+      targetScreen.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================
+    // UTILIDAD: FORMATEAR HORA (24h -> 12h p. m.)
+    // =========================================
+    function formatTime12Hour(time24) {
+      const [hoursStr, minutesStr] = time24.split(":");
+      let hours = parseInt(hoursStr, 10);
+      const suffix = hours >= 12 ? "p. m." : "a. m.";
+      if (hours > 12) hours -= 12;
+      if (hours === 0) hours = 12;
+      return `${hours}:${minutesStr} ${suffix}`;
+    }
+
+    function hideValidation() {
+      validationMsg.classList.remove("show");
+      validationMsg.textContent = "";
+    }
+
+    function showValidation(text) {
+      validationMsg.textContent = text;
+      validationMsg.classList.add("show");
+      validationMsg.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    // =========================================
+    // EVENTOS: PANTALLA 1 (BIENVENIDA)
+    // =========================================
+    document.getElementById("acceptBtn").addEventListener("click", () => {
+      errorBox.classList.remove("show");
+      renderCalendar();
+      showScreen(screenPlanner);
+    });
+
+    // Escalado de errores informáticos al pulsar "Lo vemos con calma"
+    const laterBtn = document.getElementById("laterBtn");
+    const errorTitle = document.getElementById("errorTitle");
+    const errorAttempt = document.getElementById("errorAttempt");
+    const errorBody = document.getElementById("errorBody");
+    const errorFixBtn = document.getElementById("errorFixBtn");
+
+    let laterClicks = 0;
+    const itErrors = [
+      {
+        title: "⚠️ HTTP 404 :: NOT FOUND",
+        body: `ERROR FATAL 404: la ruta <strong>"/lo-vemos-con-calma"</strong> no existe en el servidor. 😂<span class="error-code-line">→ Sugerencia del sistema: sí o sí tienes que aceptar. 🎄</span>`,
+        btnLabel: "Lo vemos con calma (¿segura?)"
+      },
+      {
+        title: "🚫 HTTP 403 :: FORBIDDEN",
+        body: `Acceso denegado: no tienes permisos para posponer esta salida navideña.<span class="error-code-line">→ Exception: user "Carla" requiere privilegios de "sí acepto".</span>`,
+        btnLabel: "Reintentar (inútil 😅)"
+      },
+      {
+        title: "💥 SQLSTATE[45000] :: CONSTRAINT",
+        body: `INSERT INTO planes VALUES ('luego') falló en la base de datos.<span class="error-code-line">→ CHECK constraint violated: salir_en_navidad == true.</span>`,
+        btnLabel: "Forzar error otra vez"
+      },
+      {
+        title: "🔥 KERNEL PANIC :: OVERFLOW",
+        body: `Demasiados reintentos en la misma función. El sistema se niega a rendirse.<span class="error-code-line">→ Auto-corrección aplicada: redirigiendo a un buen plan. 😉</span>`,
+        btnLabel: "console.log('ya acepta jaja')"
+      }
+    ];
+
+    laterBtn.addEventListener("click", () => {
+      const idx = Math.min(laterClicks, itErrors.length - 1);
+      const current = itErrors[idx];
+      laterClicks++;
+
+      errorTitle.textContent = current.title;
+      errorAttempt.textContent = `intento ${laterClicks}`;
+      errorBody.innerHTML = current.body;
+      laterBtn.textContent = current.btnLabel;
+
+      errorBox.classList.remove("show");
+      void errorBox.offsetWidth;
+      errorBox.classList.add("show");
+    });
+
+    errorFixBtn.addEventListener("click", () => {
+      errorBox.classList.remove("show");
+      renderCalendar();
+      showScreen(screenPlanner);
+    });
+
+    // =========================================
+    // EVENTOS: PANTALLA 2 (SELECCIÓN DE PLAN)
+    // =========================================
+    activityButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        activityButtons.forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        state.activity = btn.dataset.activity;
+        state.activityShort = btn.dataset.short;
+        state.activityEmoji = btn.dataset.emoji;
+        hideValidation();
+      });
+    });
+
+    timeButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        timeButtons.forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        customTimeInput.value = "";
+        state.time = btn.dataset.time;
+        hideValidation();
+      });
+    });
+
+    customTimeInput.addEventListener("input", () => {
+      const value = customTimeInput.value;
+      if (!value) return;
+
+      const [h, m] = value.split(":").map(Number);
+      const totalMinutes = h * 60 + m;
+      const minAllowed = 16 * 60 + 30;
+
+      if (totalMinutes < minAllowed) {
+        state.time = "";
+        timeButtons.forEach(b => b.classList.remove("selected"));
+        showValidation("Por favor elige un horario desde las 4:30 p. m. en adelante. 😊");
+        return;
+      }
+
+      timeButtons.forEach(b => b.classList.remove("selected"));
+      state.time = formatTime12Hour(value);
+      hideValidation();
+    });
+
+    document.getElementById("backToWelcomeBtn").addEventListener("click", () => {
+      showScreen(screenWelcome);
+    });
+
+    document.getElementById("toSummaryBtn").addEventListener("click", () => {
+      const missing = [];
+      if (!state.activity) missing.push("una actividad");
+      if (!state.dateIso) missing.push("un día del calendario");
+      if (!state.time) missing.push("una hora");
+
+      if (missing.length > 0) {
+        showValidation(`Para continuar, por favor elige ${missing.join(", ")}. 😊`);
+        return;
+      }
+
+      hideValidation();
+
+      document.getElementById("summaryEmoji").textContent = state.activityEmoji;
+      document.getElementById("summaryActivity").textContent = state.activityShort;
+      document.getElementById("summaryDate").textContent = state.dateLabel;
+      document.getElementById("summaryTime").textContent = state.time;
+
+      refreshWhatsappLinks();
+      showScreen(screenSummary);
+    });
+
+    // =========================================
+    // EVENTOS: PANTALLA 3 (RESUMEN Y WHATSAPP)
+    // =========================================
+    const sendWhatsappLink = document.getElementById("sendWhatsappLink");
+    const waFallbackBox = document.getElementById("waFallbackBox");
+    const waDirectFallbackLink = document.getElementById("waDirectFallbackLink");
+    const copyMsgBtn = document.getElementById("copyMsgBtn");
+    const copyLinkBtn = document.getElementById("copyLinkBtn");
+
+    function buildWhatsappPayload() {
+      const message =
+        `¡Hola, Alex! 😄 ¡Claro que sí! Me parece buena idea salir.\n\n` +
+        `🎄 Plan: ${state.activityShort} ${state.activityEmoji}\n` +
+        `📅 Fecha: ${state.dateLabel}\n` +
+        `🕕 Hora: ${state.time}\n\n` +
+        `¡Nos vemos! 😊`;
+
+      const encoded = encodeURIComponent(message);
+      const primaryUrl = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encoded}`;
+      const fallbackUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`;
+      return { message, primaryUrl, fallbackUrl };
+    }
+
+    function refreshWhatsappLinks() {
+      if (!state.activity || !state.dateIso || !state.time) return;
+      const { primaryUrl, fallbackUrl } = buildWhatsappPayload();
+      sendWhatsappLink.href = primaryUrl;
+      waDirectFallbackLink.href = fallbackUrl;
+    }
+
+    document.getElementById("editChoiceBtn").addEventListener("click", () => {
+      waFallbackBox.classList.remove("show");
+      renderCalendar();
+      showScreen(screenPlanner);
+    });
+
+    sendWhatsappLink.addEventListener("click", (e) => {
+      if (!state.activity || !state.dateIso || !state.time) {
+        e.preventDefault();
+        showScreen(screenPlanner);
+        showValidation("Por favor completa tu selección antes de enviar. 😊");
+        return;
+      }
+
+      const { primaryUrl } = buildWhatsappPayload();
+      sendWhatsappLink.href = primaryUrl;
+      waFallbackBox.classList.add("show");
+
+      const ua = navigator.userAgent || "";
+      const isInAppBrowser = /FBAN|FBAV|Instagram|WhatsApp|Line|wv/i.test(ua);
+      if (!isInAppBrowser) {
+        e.preventDefault();
+        window.location.href = primaryUrl;
+      }
+    });
+
+    async function copyToClipboard(text, btn, doneText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        const prev = btn.textContent;
+        btn.textContent = doneText;
+        setTimeout(() => { btn.textContent = prev; }, 1800);
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        const prev = btn.textContent;
+        btn.textContent = doneText;
+        setTimeout(() => { btn.textContent = prev; }, 1800);
+      }
+    }
+
+    copyMsgBtn.addEventListener("click", () => {
+      const { message } = buildWhatsappPayload();
+      copyToClipboard(message, copyMsgBtn, "✅ Copiado");
+    });
+
+    copyLinkBtn.addEventListener("click", () => {
+      const { fallbackUrl } = buildWhatsappPayload();
+      copyToClipboard(fallbackUrl, copyLinkBtn, "✅ Enlace copiado");
+    });
+
+    renderCalendar();
+    createSnowflakes();
+  </script>
+</body>
+</html>
